@@ -1,0 +1,914 @@
+[
+  {
+    "Artist": "Jumbo Auction",
+    "Location": "Derham Lounge",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T10:00:00",
+    "End_Timestamp": "2026-02-19T18:00:00"
+  },
+  {
+    "Artist": "Dave Loosley",
+    "Location": "Arena",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T10:30:00",
+    "End_Timestamp": "2026-02-19T11:30:00"
+  },
+  {
+    "Artist": "Matt Edwards",
+    "Location": "Foyer Hall",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T10:30:00",
+    "End_Timestamp": "2026-02-19T11:30:00"
+  },
+  {
+    "Artist": "Damien OB",
+    "Location": "Spanish Hall",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T11:00:00",
+    "End_Timestamp": "2026-02-19T12:00:00"
+  },
+  {
+    "Artist": "Paul Gertner",
+    "Location": "Circle Hall",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T11:30:00",
+    "End_Timestamp": "2026-02-19T12:30:00"
+  },
+  {
+    "Artist": "John Morton",
+    "Location": "Renaissance",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T12:00:00",
+    "End_Timestamp": "2026-02-19T13:00:00"
+  },
+  {
+    "Artist": "Dean Lahan",
+    "Location": "Foyer Hall",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T12:30:00",
+    "End_Timestamp": "2026-02-19T13:30:00"
+  },
+  {
+    "Artist": "Ben Earl",
+    "Location": "Arena",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T12:30:00",
+    "End_Timestamp": "2026-02-19T13:30:00"
+  },
+  {
+    "Artist": "International Close up show",
+    "Location": "Spanish Hall",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T13:00:00",
+    "End_Timestamp": "2026-02-19T14:00:00"
+  },
+  {
+    "Artist": "Banachek",
+    "Location": "Circle Hall",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T13:30:00",
+    "End_Timestamp": "2026-02-19T14:30:00"
+  },
+  {
+    "Artist": "Etienne Pradier",
+    "Location": "Renaissance",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T14:00:00",
+    "End_Timestamp": "2026-02-19T15:00:00"
+  },
+  {
+    "Artist": "Pete Heat",
+    "Location": "Arena",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T14:30:00",
+    "End_Timestamp": "2026-02-19T15:30:00"
+  },
+  {
+    "Artist": "Wayne Fox",
+    "Location": "Foyer Hall",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T14:30:00",
+    "End_Timestamp": "2026-02-19T15:30:00"
+  },
+  {
+    "Artist": "Paul Draper",
+    "Location": "Spanish Hall",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T15:00:00",
+    "End_Timestamp": "2026-02-19T16:00:00"
+  },
+  {
+    "Artist": "Richard Sanders",
+    "Location": "Circle Hall",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T15:30:00",
+    "End_Timestamp": "2026-02-19T16:30:00"
+  },
+  {
+    "Artist": "Bébel",
+    "Location": "Renaissance",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T16:00:00",
+    "End_Timestamp": "2026-02-19T17:00:00"
+  },
+  {
+    "Artist": "Matt Pritchard",
+    "Location": "Arena",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T16:30:00",
+    "End_Timestamp": "2026-02-19T17:30:00"
+  },
+  {
+    "Artist": "Matteo Fraziano",
+    "Location": "Spanish Hall",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T16:30:00",
+    "End_Timestamp": "2026-02-19T17:30:00"
+  },
+  {
+    "Artist": "Dana Daniels",
+    "Location": "Spanish Hall",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T17:00:00",
+    "End_Timestamp": "2026-02-19T18:00:00"
+  },
+  {
+    "Artist": "Jack Rhodes",
+    "Location": "Opera House",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T18:15:00",
+    "End_Timestamp": "2026-02-19T19:45:00"
+  },
+  {
+    "Artist": "Hans Klok",
+    "Location": "Circle Hall",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T18:30:00",
+    "End_Timestamp": "2026-02-19T19:30:00"
+  },
+  {
+    "Artist": "Zabrecky",
+    "Location": "Arena",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T19:00:00",
+    "End_Timestamp": "2026-02-19T20:00:00"
+  },
+  {
+    "Artist": "Caroline Ravn",
+    "Location": "Foyer Hall",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T19:00:00",
+    "End_Timestamp": "2026-02-19T20:00:00"
+  },
+  {
+    "Artist": "Jack Rhodes",
+    "Location": "Opera House",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T20:45:00",
+    "End_Timestamp": "2026-02-19T22:15:00"
+  },
+  {
+    "Artist": "Hans Klok",
+    "Location": "Circle Hall",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T21:00:00",
+    "End_Timestamp": "2026-02-19T22:00:00"
+  },
+  {
+    "Artist": "Caroline Ravn",
+    "Location": "Foyer Hall",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T21:00:00",
+    "End_Timestamp": "2026-02-19T22:00:00"
+  },
+  {
+    "Artist": "Zabrecky",
+    "Location": "Arena",
+    "Day": "Thursday",
+    "Date": "2026-02-19",
+    "Start_Timestamp": "2026-02-19T21:00:00",
+    "End_Timestamp": "2026-02-19T22:00:00"
+  },
+  {
+    "Artist": "Jamie Williams",
+    "Location": "Foyer Hall",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T10:30:00",
+    "End_Timestamp": "2026-02-20T11:30:00"
+  },
+  {
+    "Artist": "Myung Joon Lee",
+    "Location": "Arena",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T10:30:00",
+    "End_Timestamp": "2026-02-20T11:30:00"
+  },
+  {
+    "Artist": "Robin Deville",
+    "Location": "Spanish Hall",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T11:00:00",
+    "End_Timestamp": "2026-02-20T12:00:00"
+  },
+  {
+    "Artist": "Zabrecky",
+    "Location": "Circle Hall",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T11:30:00",
+    "End_Timestamp": "2026-02-20T12:30:00"
+  },
+  {
+    "Artist": "Caroline Ravn",
+    "Location": "Derham Lounge",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T12:00:00",
+    "End_Timestamp": "2026-02-20T13:00:00"
+  },
+  {
+    "Artist": "Family Entertainer of the Year",
+    "Location": "Opera House",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T12:00:00",
+    "End_Timestamp": "2026-02-20T13:00:00"
+  },
+  {
+    "Artist": "Alexandra Duvivier",
+    "Location": "Renaissance",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T12:00:00",
+    "End_Timestamp": "2026-02-20T13:00:00"
+  },
+  {
+    "Artist": "Chris Capehart",
+    "Location": "Foyer Hall",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T12:30:00",
+    "End_Timestamp": "2026-02-20T13:30:00"
+  },
+  {
+    "Artist": "Jay Sankey",
+    "Location": "Arena",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T12:30:00",
+    "End_Timestamp": "2026-02-20T13:30:00"
+  },
+  {
+    "Artist": "International Close up Show",
+    "Location": "Spanish Hall",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T13:00:00",
+    "End_Timestamp": "2026-02-20T14:00:00"
+  },
+  {
+    "Artist": "Markobi",
+    "Location": "Circle Hall",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T13:30:00",
+    "End_Timestamp": "2026-02-20T14:30:00"
+  },
+  {
+    "Artist": "Pete Heat",
+    "Location": "Renaissance",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T14:00:00",
+    "End_Timestamp": "2026-02-20T15:00:00"
+  },
+  {
+    "Artist": "Vinny Sagoo",
+    "Location": "Derham Lounge",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T14:00:00",
+    "End_Timestamp": "2026-02-20T15:00:00"
+  },
+  {
+    "Artist": "Matt Edwards",
+    "Location": "Arena",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T14:30:00",
+    "End_Timestamp": "2026-02-20T15:30:00"
+  },
+  {
+    "Artist": "Harri Harrington",
+    "Location": "Foyer Hall",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T14:30:00",
+    "End_Timestamp": "2026-02-20T15:30:00"
+  },
+  {
+    "Artist": "Jack Rhodes",
+    "Location": "Spanish Hall",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T15:00:00",
+    "End_Timestamp": "2026-02-20T16:00:00"
+  },
+  {
+    "Artist": "Tobias Dostal",
+    "Location": "Circle Hall",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T15:30:00",
+    "End_Timestamp": "2026-02-20T16:30:00"
+  },
+  {
+    "Artist": "Quentin Reynolds",
+    "Location": "Derham Lounge",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T16:00:00",
+    "End_Timestamp": "2026-02-20T17:00:00"
+  },
+  {
+    "Artist": "Lu Lecture",
+    "Location": "Renaissance",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T16:00:00",
+    "End_Timestamp": "2026-02-20T17:00:00"
+  },
+  {
+    "Artist": "Jamie Harrison",
+    "Location": "Foyer Hall",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T16:30:00",
+    "End_Timestamp": "2026-02-20T17:30:00"
+  },
+  {
+    "Artist": "Perseus Arkomanis",
+    "Location": "Arena",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T16:30:00",
+    "End_Timestamp": "2026-02-20T17:30:00"
+  },
+  {
+    "Artist": "Bébel",
+    "Location": "Spanish Hall",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T17:00:00",
+    "End_Timestamp": "2026-02-20T18:00:00"
+  },
+  {
+    "Artist": "Friday Gala Show",
+    "Location": "Opera House",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T18:15:00",
+    "End_Timestamp": "2026-02-20T19:45:00"
+  },
+  {
+    "Artist": "Charlie Caper",
+    "Location": "Circle Hall",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T18:30:00",
+    "End_Timestamp": "2026-02-20T19:30:00"
+  },
+  {
+    "Artist": "Paul Draper",
+    "Location": "Foyer Hall",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T19:00:00",
+    "End_Timestamp": "2026-02-20T20:00:00"
+  },
+  {
+    "Artist": "Dana Daniels",
+    "Location": "Arena",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T19:00:00",
+    "End_Timestamp": "2026-02-20T20:00:00"
+  },
+  {
+    "Artist": "Friday Gala Show",
+    "Location": "Opera House",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T20:45:00",
+    "End_Timestamp": "2026-02-20T22:15:00"
+  },
+  {
+    "Artist": "Dana Daniels",
+    "Location": "Arena",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T21:00:00",
+    "End_Timestamp": "2026-02-20T22:00:00"
+  },
+  {
+    "Artist": "Charlie Caper",
+    "Location": "Circle Hall",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T21:00:00",
+    "End_Timestamp": "2026-02-20T22:00:00"
+  },
+  {
+    "Artist": "Paul Draper",
+    "Location": "Foyer Hall",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T21:00:00",
+    "End_Timestamp": "2026-02-20T22:00:00"
+  },
+  {
+    "Artist": "Adam Bloom",
+    "Location": "Old Victoria Bar",
+    "Day": "Friday",
+    "Date": "2026-02-20",
+    "Start_Timestamp": "2026-02-20T23:30:00",
+    "End_Timestamp": "2026-02-21T00:15:00"
+  },
+  {
+    "Artist": "Andy Green",
+    "Location": "Foyer Hall",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T10:30:00",
+    "End_Timestamp": "2026-02-21T11:30:00"
+  },
+  {
+    "Artist": "Adrian Vega",
+    "Location": "Arena",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T10:30:00",
+    "End_Timestamp": "2026-02-21T11:30:00"
+  },
+  {
+    "Artist": "Artem Shchukin",
+    "Location": "Spanish Hall",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T11:00:00",
+    "End_Timestamp": "2026-02-21T12:00:00"
+  },
+  {
+    "Artist": "Yann Frisch",
+    "Location": "Circle Hall",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T11:30:00",
+    "End_Timestamp": "2026-02-21T12:30:00"
+  },
+  {
+    "Artist": "Markobi",
+    "Location": "Renaissance",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T12:00:00",
+    "End_Timestamp": "2026-02-21T13:00:00"
+  },
+  {
+    "Artist": "Andy Clockwise",
+    "Location": "Derham Lounge",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T12:00:00",
+    "End_Timestamp": "2026-02-21T13:00:00"
+  },
+  {
+    "Artist": "Etienne Pradier",
+    "Location": "Foyer Hall",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T12:30:00",
+    "End_Timestamp": "2026-02-21T13:30:00"
+  },
+  {
+    "Artist": "Paul Draper",
+    "Location": "Arena",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T12:30:00",
+    "End_Timestamp": "2026-02-21T13:30:00"
+  },
+  {
+    "Artist": "Rick Thomas Mega Talk",
+    "Location": "Opera House",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T13:30:00",
+    "End_Timestamp": "2026-02-21T14:30:00"
+  },
+  {
+    "Artist": "Banachek",
+    "Location": "Arena",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T14:30:00",
+    "End_Timestamp": "2026-02-21T15:30:00"
+  },
+  {
+    "Artist": "Myung Joon Lee",
+    "Location": "Spanish Hall",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T15:00:00",
+    "End_Timestamp": "2026-02-21T16:00:00"
+  },
+  {
+    "Artist": "Jay Sankey",
+    "Location": "Circle Hall",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T15:30:00",
+    "End_Timestamp": "2026-02-21T16:30:00"
+  },
+  {
+    "Artist": "Joel M",
+    "Location": "Derham Lounge",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T16:00:00",
+    "End_Timestamp": "2026-02-21T17:00:00"
+  },
+  {
+    "Artist": "Robin Deville",
+    "Location": "Renaissance",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T16:00:00",
+    "End_Timestamp": "2026-02-21T17:00:00"
+  },
+  {
+    "Artist": "Matteo Fraziano",
+    "Location": "Arena",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T16:30:00",
+    "End_Timestamp": "2026-02-21T17:30:00"
+  },
+  {
+    "Artist": "Jeffrey Wang",
+    "Location": "Foyer Hall",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T16:30:00",
+    "End_Timestamp": "2026-02-21T17:30:00"
+  },
+  {
+    "Artist": "Richard Sanders",
+    "Location": "Spanish Hall",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T17:00:00",
+    "End_Timestamp": "2026-02-21T18:00:00"
+  },
+  {
+    "Artist": "The One",
+    "Location": "Opera House",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T18:15:00",
+    "End_Timestamp": "2026-02-21T19:45:00"
+  },
+  {
+    "Artist": "Tape Face",
+    "Location": "Circle Hall",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T18:30:00",
+    "End_Timestamp": "2026-02-21T19:30:00"
+  },
+  {
+    "Artist": "Pete Heat",
+    "Location": "Arena",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T19:00:00",
+    "End_Timestamp": "2026-02-21T20:00:00"
+  },
+  {
+    "Artist": "Alexandra Duvivier",
+    "Location": "Foyer Hall",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T19:00:00",
+    "End_Timestamp": "2026-02-21T20:00:00"
+  },
+  {
+    "Artist": "The One",
+    "Location": "Opera House",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T20:45:00",
+    "End_Timestamp": "2026-02-21T22:15:00"
+  },
+  {
+    "Artist": "Alexandra Duvivier",
+    "Location": "Foyer Hall",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T21:00:00",
+    "End_Timestamp": "2026-02-21T22:00:00"
+  },
+  {
+    "Artist": "Pete Heat",
+    "Location": "Arena",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T21:00:00",
+    "End_Timestamp": "2026-02-21T22:00:00"
+  },
+  {
+    "Artist": "Tape Face",
+    "Location": "Circle Hall",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T21:00:00",
+    "End_Timestamp": "2026-02-21T22:00:00"
+  },
+  {
+    "Artist": "Arron Jones",
+    "Location": "Old Victoria Bar",
+    "Day": "Saturday",
+    "Date": "2026-02-21",
+    "Start_Timestamp": "2026-02-21T23:30:00",
+    "End_Timestamp": "2026-02-22T00:30:00"
+  },
+  {
+    "Artist": "Ben Earl",
+    "Location": "Arena",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T10:30:00",
+    "End_Timestamp": "2026-02-22T11:30:00"
+  },
+  {
+    "Artist": "Dean Lahan",
+    "Location": "Foyer Hall",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T10:30:00",
+    "End_Timestamp": "2026-02-22T11:30:00"
+  },
+  {
+    "Artist": "Jeffery Wang",
+    "Location": "Spanish Hall",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T11:00:00",
+    "End_Timestamp": "2026-02-22T12:00:00"
+  },
+  {
+    "Artist": "Charlie Caper",
+    "Location": "Circle Hall",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T11:30:00",
+    "End_Timestamp": "2026-02-22T12:30:00"
+  },
+  {
+    "Artist": "Joel M",
+    "Location": "Derham Lounge",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T12:00:00",
+    "End_Timestamp": "2026-02-22T13:00:00"
+  },
+  {
+    "Artist": "Artem Shchukin",
+    "Location": "Renaissance",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T12:00:00",
+    "End_Timestamp": "2026-02-22T13:00:00"
+  },
+  {
+    "Artist": "Caroline Ravn",
+    "Location": "Foyer Hall",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T12:30:00",
+    "End_Timestamp": "2026-02-22T13:30:00"
+  },
+  {
+    "Artist": "Adrian Vega",
+    "Location": "Arena",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T12:30:00",
+    "End_Timestamp": "2026-02-22T13:30:00"
+  },
+  {
+    "Artist": "International Close Up Show",
+    "Location": "Spanish Hall",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T13:00:00",
+    "End_Timestamp": "2026-02-22T14:00:00"
+  },
+  {
+    "Artist": "Yann Frisch",
+    "Location": "Circle Hall",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T13:30:00",
+    "End_Timestamp": "2026-02-22T14:30:00"
+  },
+  {
+    "Artist": "Quentin Reynolds",
+    "Location": "Derham Lounge",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T14:00:00",
+    "End_Timestamp": "2026-02-22T15:00:00"
+  },
+  {
+    "Artist": "Matt Pritchard",
+    "Location": "Renaissance",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T14:00:00",
+    "End_Timestamp": "2026-02-22T15:00:00"
+  },
+  {
+    "Artist": "Tobias Dostal",
+    "Location": "Arena",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T14:30:00",
+    "End_Timestamp": "2026-02-22T15:30:00"
+  },
+  {
+    "Artist": "Harri Harrington",
+    "Location": "Foyer Hall",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T14:30:00",
+    "End_Timestamp": "2026-02-22T15:30:00"
+  },
+  {
+    "Artist": "Paul Gertner",
+    "Location": "Spanish Hall",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T15:00:00",
+    "End_Timestamp": "2026-02-22T16:00:00"
+  },
+  {
+    "Artist": "Jack Rhodes",
+    "Location": "Circle Hall",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T15:30:00",
+    "End_Timestamp": "2026-02-22T16:30:00"
+  },
+  {
+    "Artist": "George Iglesias",
+    "Location": "Renaissance",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T16:00:00",
+    "End_Timestamp": "2026-02-22T17:00:00"
+  },
+  {
+    "Artist": "Chris Capehart",
+    "Location": "Spanish Hall",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T16:00:00",
+    "End_Timestamp": "2026-02-22T17:00:00"
+  },
+  {
+    "Artist": "Arron Jones",
+    "Location": "Foyer Hall",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T16:30:00",
+    "End_Timestamp": "2026-02-22T17:30:00"
+  },
+  {
+    "Artist": "Alexandra Duvivier",
+    "Location": "Arena",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T16:30:00",
+    "End_Timestamp": "2026-02-22T17:30:00"
+  },
+  {
+    "Artist": "Zabrecky",
+    "Location": "Spanish Hall",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T17:00:00",
+    "End_Timestamp": "2026-02-22T18:00:00"
+  },
+  {
+    "Artist": "Sunday Gala Show",
+    "Location": "Opera House",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T18:15:00",
+    "End_Timestamp": "2026-02-22T19:45:00"
+  },
+  {
+    "Artist": "Banachek Mind Games, Live",
+    "Location": "Circle Hall",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T18:30:00",
+    "End_Timestamp": "2026-02-22T19:30:00"
+  },
+  {
+    "Artist": "Dazed and Confused",
+    "Location": "Foyer Hall",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T19:00:00",
+    "End_Timestamp": "2026-02-22T20:00:00"
+  },
+  {
+    "Artist": "Markobi Show",
+    "Location": "Arena",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T19:00:00",
+    "End_Timestamp": "2026-02-22T20:00:00"
+  },
+  {
+    "Artist": "Sunday Gala Show",
+    "Location": "Opera House",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T20:45:00",
+    "End_Timestamp": "2026-02-22T22:15:00"
+  },
+  {
+    "Artist": "Banachek Mind Games, Live",
+    "Location": "Circle Hall",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T21:00:00",
+    "End_Timestamp": "2026-02-22T22:00:00"
+  },
+  {
+    "Artist": "Markobi Show",
+    "Location": "Arena",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T21:00:00",
+    "End_Timestamp": "2026-02-22T22:00:00"
+  },
+  {
+    "Artist": "Dazed and Confused",
+    "Location": "Foyer Hall",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T21:00:00",
+    "End_Timestamp": "2026-02-22T22:00:00"
+  },
+  {
+    "Artist": "Adam B - Welcome to my Reality",
+    "Location": "Old Victoria Bar",
+    "Day": "Sunday",
+    "Date": "2026-02-22",
+    "Start_Timestamp": "2026-02-22T23:30:00",
+    "End_Timestamp": "2026-02-23T00:30:00"
+  }
+]

@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The BCM Planner 2026</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        :root { 
+            --bg: #0f172a; --card: #1e293b; --text: #f1f5f9;
+            --lecture: #3b82f6; --show: #f59e0b; --other: #a855f7;
+            --busy-color: #334155; --slot-h: 50px; --sidebar-w: 80px;
+            --cols: 7; /* Aantal locaties zonder Empress Ballroom */
+        }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); margin: 0; }
+        
+        header { position: sticky; top: 0; background: var(--bg); z-index: 1000; padding: 15px 40px; border-bottom: 2px solid #334155; }
+        .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }
+        
+        .filter-legend { display: flex; gap: 15px; flex-wrap: wrap; }
+        .filter-btn { 
+            display: flex; align-items: center; gap: 8px; background: #334155; 
+            padding: 6px 14px; border-radius: 20px; cursor: pointer; border: 2px solid transparent; font-size: 13px;
+        }
+        .filter-btn.active.lecture { border-color: var(--lecture); }
+        .filter-btn.active.show { border-color: var(--show); }
+        .filter-btn.active.other { border-color: var(--other); }
+        .dot { width: 10px; height: 10px; border-radius: 50%; }
+
+        .dropdown { position: relative; display: inline-block; }
+        .dropbtn { background: var(--show); color: #000; padding: 10px 20px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        .dropdown-content { display: none; position: absolute; right: 0; background: #1e293b; min-width: 200px; box-shadow: 0 8px 16px rgba(0,0,0,0.5); z-index: 1001; border-radius: 4px; overflow: hidden;}
+        .dropdown-content a { color: white; padding: 12px 16px; text-decoration: none; display: block; font-size: 13px; cursor: pointer; border-bottom: 1px solid #334155; }
+        .dropdown-content a:hover { background: #334155; }
+        .dropdown:hover .dropdown-content { display: block; }
+
+        .tabs { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+        .tabs::-webkit-scrollbar { display: none; }
+        .tab-btn { padding: 10px 20px; background: #1e293b; border: none; color: #94a3b8; cursor: pointer; border-radius: 8px 8px 0 0; font-weight: bold; white-space: nowrap; }
+        .tab-btn.active { background: #334155; color: var(--show); border-bottom: 3px solid var(--show); }
+
+        .grid-scroll-area { padding: 0 40px 40px; overflow-x: auto; }
+        .venue-sticky-wrapper { position: sticky; top: 115px; z-index: 900; background: #232d3f; display: grid; grid-template-columns: var(--sidebar-w) repeat(var(--cols), 1fr); border: 1px solid #475569; min-width: 1100px; }
+        .venue-name { padding: 15px 5px; text-align: center; font-weight: bold; font-size: 11px; border-left: 1px solid #475569; }
+        .schedule-grid { display: grid; grid-template-columns: var(--sidebar-w) repeat(var(--cols), 1fr); background: var(--card); border: 1px solid #475569; position: relative; min-width: 1100px; }
+        .time-slot { height: var(--slot-h); border-bottom: 1px solid #1e293b; font-size: 11px; text-align: center; line-height: var(--slot-h); color: #64748b; }
+        
+        .events-layer { position: relative; grid-column: 2 / span var(--cols); }
+        .event { position: absolute; width: calc(100% / var(--cols) - 10px); margin: 5px; padding: 8px; border-radius: 4px; cursor: pointer; font-size: 11px; box-sizing: border-box; border: 2px solid transparent; overflow: hidden; transition: 0.2s; z-index: 5; }
+        .event.lecture { background: var(--lecture); color: white; }
+        .event.show { background: var(--show); color: black; font-weight: bold; }
+        .event.other { background: var(--other); color: white; }
+
+        .selected { border-color: white !important; box-shadow: 0 4px 15px rgba(0,0,0,0.5); z-index: 50; opacity: 1 !important; filter: none !important; }
+        .is-busy { background: var(--busy-color) !important; color: #94a3b8 !important; opacity: 0.7; }
+        .is-redundant { opacity: 0.4; filter: grayscale(0.5); }
+        .has-conflict { border: 3px solid #ff0000 !important; z-index: 60; }
+        .filtered-out { display: none; }
+
+        .info-icon { position: absolute; bottom: 5px; right: 5px; background: rgba(0,0,0,0.3); color: white; width: 16px; height: 16px; border-radius: 50%; text-align: center; line-height: 16px; font-size: 10px; cursor: help; }
+        
+        #modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); }
+        .modal-content { background: var(--card); margin: 5% auto; padding: 30px; border-radius: 12px; width: 90%; max-width: 800px; color: white; position: relative; max-height: 80vh; overflow-y: auto; }
+        .modal-header { display: flex; gap: 20px; flex-wrap: wrap; }
+        .modal-img { width: 100%; max-width: 250px; height: 250px; object-fit: cover; border-radius: 8px; border: 2px solid var(--show); }
+        .close { float: right; cursor: pointer; font-size: 28px; }
+
+        #my-events-view { display: none; padding: 20px 40px; }
+        .my-event-card { padding: 15px; margin: 10px 0; display: flex; justify-content: space-between; align-items: center; border-radius: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); }
+        .my-event-card.lecture { background: var(--lecture); color: white; }
+        .my-event-card.show { background: var(--show); color: black; font-weight: bold; }
+        .my-event-card.other { background: var(--other); color: white; }
+        .remove-btn { background: #ef4444; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .my-event-card.show .remove-btn { background: #000; }
+
+        @media (max-width: 768px) {
+            header { padding: 10px 15px; }
+            .grid-scroll-area { padding: 0 10px 20px; }
+            .venue-sticky-wrapper { top: 120px; }
+            h1 { font-size: 1.2rem; }
+            .my-event-card { flex-direction: column; align-items: flex-start; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="top-row">
+        <h1>The BCM Planner</h1>
+        <div class="filter-legend">
+            <div class="filter-btn active lecture" onclick="toggleFilter('lecture')"><span class="dot" style="background:var(--lecture)"></span> Lectures</div>
+            <div class="filter-btn active show" onclick="toggleFilter('show')"><span class="dot" style="background:var(--show)"></span> Shows</div>
+            <div class="filter-btn active other" onclick="toggleFilter('other')"><span class="dot" style="background:var(--other)"></span> Other</div>
+        </div>
+        <div class="actions">
+            <div class="dropdown">
+                <button class="dropbtn">Export ▼</button>
+                <div class="dropdown-content">
+                    <a onclick="exportICS(true)">Calendar: My Selection (.ics)</a>
+                    <a onclick="exportICS(false)">Calendar: All Events (.ics)</a>
+                    <a onclick="exportAllDaysPDF()">Full PDF Guide</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tabs" id="tabList"></div>
+</header>
+
+<div id="main-planner-view" class="grid-scroll-area">
+    <div id="venueHeader" class="venue-sticky-wrapper"></div>
+    <div id="mainGrid" class="schedule-grid"></div>
+</div>
+
+<div id="my-events-view">
+    <h2 style="color:var(--show)">My Selected Events</h2>
+    <div id="my-events-list"></div>
+</div>
+
+<div id="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <div class="modal-header">
+            <img id="modalImg" class="modal-img" src="">
+            <div id="modalBody"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+const CONFIG = {
+    days: ["Thursday", "Friday", "Saturday", "Sunday"],
+    dayDates: ["2026-02-19", "2026-02-20", "2026-02-21", "2026-02-22"],
+    venues: ["Derham Lounge", "Arena", "Foyer Hall", "Spanish Hall", "Circle Hall", "Renaissance", "Opera House"]
+};
+
+let EVENTS_DATA = [];
+let ARTIST_DB = {};
+let selection = JSON.parse(localStorage.getItem('bcm_sel_v18')) || [];
+let activeFilters = { lecture: true, show: true, other: true };
+let currentDayIdx = 0;
+
+function parseMinsFromTimestamp(ts) {
+    if (!ts) return 0;
+    const timePart = ts.split('T')[1];
+    const [h, m] = timePart.split(':').map(Number);
+    return h * 60 + m;
+}
+
+function checkOverlap(e1, e2) {
+    if (e1.d !== e2.d) return false;
+    const s1 = parseMinsFromTimestamp(e1.start), end1 = s1 + e1.dur;
+    const s2 = parseMinsFromTimestamp(e2.start), end2 = s2 + e2.dur;
+    return s1 < end2 && s2 < end1;
+}
+
+function parseArtistInfo(data) {
+    data.forEach(item => {
+        const parts = item.inhoud.split(' | ');
+        let name = "", desc = "", photo = "";
+        for(let i=0; i<parts.length; i++) {
+            if(parts[i] === 'name') name = parts[i+1];
+            if(parts[i] === 'description') desc = parts[i+1];
+            if(parts[i] === 'photo') photo = parts[i+1];
+        }
+        if(name) ARTIST_DB[name.trim()] = { desc, photo };
+    });
+}
+
+async function loadData() {
+    try {
+        const [respEvents, respArtists] = await Promise.all([
+            fetch('bmc_events.json'),
+            fetch('artist.json')
+        ]);
+        
+        const eventsRaw = await respEvents.json();
+        const artistsRaw = await respArtists.json();
+        parseArtistInfo(artistsRaw);
+
+        // Filter Empress Ballroom out completely from data mapping
+        EVENTS_DATA = eventsRaw
+            .filter(item => CONFIG.venues.includes(item.Location))
+            .map(item => {
+                const sMins = parseMinsFromTimestamp(item.Start_Timestamp);
+                const eMins = parseMinsFromTimestamp(item.End_Timestamp);
+                let dur = eMins - sMins; if(dur < 0) dur += 1440;
+                
+                let type = "lecture";
+                const artistName = item.Artist;
+                const lowerArtist = artistName.toLowerCase();
+                if (lowerArtist.includes("auction") || lowerArtist.includes("workshop")) type = "other";
+                else if (lowerArtist.includes("show") || lowerArtist.includes("gala") || lowerArtist.includes("star lecture")) type = "show";
+
+                const artistInfo = ARTIST_DB[artistName] || { desc: "Blackpool Magic Convention 2026 Event.", photo: "" };
+
+                return {
+                    d: CONFIG.days.indexOf(item.Day), 
+                    start: item.Start_Timestamp,
+                    end: item.End_Timestamp,
+                    t_display: item.Start_Timestamp.split('T')[1].substring(0,5),
+                    dur: dur,
+                    v: CONFIG.venues.indexOf(item.Location),
+                    type: type,
+                    n: artistName,
+                    desc: artistInfo.desc,
+                    img: artistInfo.photo
+                };
+            });
+        
+        initTabs(); 
+        render();
+    } catch (err) { console.error(err); }
+}
+
+function initTabs() {
+    const tl = document.getElementById('tabList'); tl.innerHTML = '';
+    CONFIG.days.forEach((day, i) => {
+        const btn = document.createElement('button');
+        btn.className = `tab-btn ${i === currentDayIdx ? 'active' : ''}`;
+        btn.innerText = day;
+        btn.onclick = () => switchTab(i, btn);
+        tl.appendChild(btn);
+    });
+    const myBtn = document.createElement('button');
+    myBtn.className = 'tab-btn'; myBtn.innerText = 'My Selection';
+    myBtn.onclick = () => switchTab('my', myBtn);
+    tl.appendChild(myBtn);
+}
+
+function switchTab(idx, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (idx === 'my') {
+        document.getElementById('main-planner-view').style.display = 'none';
+        document.getElementById('my-events-view').style.display = 'block';
+        renderMyEvents();
+    } else {
+        document.getElementById('main-planner-view').style.display = 'block';
+        document.getElementById('my-events-view').style.display = 'none';
+        currentDayIdx = idx;
+        render();
+    }
+}
+
+function render() {
+    const vh = document.getElementById('venueHeader');
+    vh.innerHTML = '<div style="background:#0f172a"></div>';
+    CONFIG.venues.forEach(v => vh.innerHTML += `<div class="venue-name">${v}</div>`);
+
+    const grid = document.getElementById('mainGrid'); grid.innerHTML = '';
+    const timeCol = document.createElement('div');
+    for(let h=8; h<24; h++) { 
+        timeCol.innerHTML += `<div class="time-slot">${h}:00</div><div class="time-slot">${h}:30</div>`; 
+    }
+    grid.appendChild(timeCol);
+
+    const layer = document.createElement('div'); layer.className = 'events-layer';
+    const selectedObjs = selection.map(i => EVENTS_DATA[i]);
+
+    EVENTS_DATA.forEach((e, i) => {
+        if (e.d !== currentDayIdx) return;
+        
+        const isSelected = selection.includes(i);
+        const isFiltered = !activeFilters[e.type];
+        const isRedundant = !isSelected && selectedObjs.some(s => s.n === e.n && s.type === e.type && e.type !== 'show');
+        const isBusy = !isSelected && !isRedundant && selectedObjs.some(s => checkOverlap(e, s));
+        const hasConflict = isSelected && selectedObjs.some((s, idx) => selection[idx] !== i && checkOverlap(e, s));
+
+        const top = ((parseMinsFromTimestamp(e.start) - 480) / 30) * 50;
+        const el = document.createElement('div');
+        el.className = `event ${e.type} ${isSelected?'selected':''} ${isRedundant?'is-redundant':''} ${isBusy?'is-busy':''} ${hasConflict?'has-conflict':''} ${isFiltered?'filtered-out':''}`;
+        el.style.top = top + 'px';
+        el.style.left = `calc(${e.v} * (100% / ${CONFIG.venues.length}) + 5px)`;
+        el.style.height = ((e.dur / 30) * 50 - 10) + 'px';
+        el.innerHTML = `<strong>${e.n}</strong><br>${e.t_display}`;
+        
+        const info = document.createElement('div');
+        info.className = 'info-icon'; info.innerText = 'i';
+        info.onclick = (ev) => { ev.stopPropagation(); showInfo(e); };
+        el.appendChild(info);
+
+        el.onclick = () => toggle(i);
+        layer.appendChild(el);
+    });
+    grid.appendChild(layer);
+    localStorage.setItem('bcm_sel_v18', JSON.stringify(selection));
+}
+
+function renderMyEvents() {
+    const list = document.getElementById('my-events-list');
+    list.innerHTML = '';
+    const sorted = [...selection].sort((a,b) => EVENTS_DATA[a].d - EVENTS_DATA[b].d || parseMinsFromTimestamp(EVENTS_DATA[a].start) - parseMinsFromTimestamp(EVENTS_DATA[b].start));
+    
+    if(sorted.length === 0) {
+        list.innerHTML = "<p>Your selection is empty. Pick some magic from the schedule!</p>";
+        return;
+    }
+
+    sorted.forEach(i => {
+        const e = EVENTS_DATA[i];
+        list.innerHTML += `<div class="my-event-card ${e.type}">
+            <div>
+                <strong>${CONFIG.days[e.d]} | ${e.t_display}</strong><br>
+                <span style="font-size:1.1rem;">${e.n}</span><br>
+                <small style="opacity:0.9">${CONFIG.venues[e.v]}</small>
+            </div>
+            <button class="remove-btn" onclick="toggle(${i}); renderMyEvents();">Remove</button>
+        </div>`;
+    });
+}
+
+function toggle(i) {
+    selection.includes(i) ? selection = selection.filter(x => x !== i) : selection.push(i);
+    render();
+}
+
+function toggleFilter(type) {
+    activeFilters[type] = !activeFilters[type];
+    document.querySelector(`.filter-btn.${type}`).classList.toggle('active');
+    render();
+}
+
+function showInfo(e) {
+    document.getElementById('modalImg').src = e.img || "https://via.placeholder.com/250?text=Blackpool+2026";
+    document.getElementById('modalBody').innerHTML = `
+        <h2 style="color:var(--show); margin-top:0;">${e.n}</h2>
+        <p style="text-transform:uppercase; font-size:12px; letter-spacing:1px;">${e.type} | ${CONFIG.venues[e.v]}</p>
+        <p style="line-height:1.6; opacity:0.9;">${e.desc}</p>
+        <p><strong>Timing:</strong> ${e.t_display} (${e.dur} min)</p>
+    `;
+    document.getElementById('modal').style.display = 'block';
+}
+
+function closeModal() { document.getElementById('modal').style.display = 'none'; }
+
+async function exportAllDaysPDF() {
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF('l', 'mm', 'a3');
+    const originalDay = currentDayIdx;
+    for (let i = 0; i < CONFIG.days.length; i++) {
+        currentDayIdx = i; render();
+        const canvas = await html2canvas(document.getElementById('main-planner-view'), { backgroundColor: "#0f172a", scale: 2 });
+        if (i > 0) doc.addPage();
+        doc.addImage(canvas.toDataURL('image/png'), 'PNG', 10, 10, 400, 270);
+    }
+    currentDayIdx = originalDay; render();
+    doc.save('BCM_2026_Planner.pdf');
+}
+
+function exportICS(onlySelected) {
+    let ics = [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BCM Planner//EN",
+        "BEGIN:VTIMEZONE", "TZID:Europe/London",
+        "BEGIN:STANDARD", "DTSTART:19701025T020000", "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU", "TZOFFSETFROM:+0100", "TZOFFSETTO:+0000", "END:STANDARD",
+        "END:VTIMEZONE"
+    ];
+    const toExport = onlySelected ? selection.map(i => EVENTS_DATA[i]) : EVENTS_DATA;
+    toExport.forEach(e => {
+        const start = e.start.replace(/[-:]/g, '');
+        const end = e.end.replace(/[-:]/g, '');
+        ics.push("BEGIN:VEVENT", `DTSTART;TZID=Europe/London:${start}`, `DTEND;TZID=Europe/London:${end}`, `SUMMARY:${e.n}`, `LOCATION:${CONFIG.venues[e.v]}`, `DESCRIPTION:${e.desc.replace(/\n/g, ' ')}`, "END:VEVENT");
+    });
+    ics.push("END:VCALENDAR");
+    const blob = new Blob([ics.join("\r\n")], {type: 'text/calendar'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Blackpool_2026.ics'; a.click();
+}
+
+loadData();
+</script>
+</body>
+</html>
